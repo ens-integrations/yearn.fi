@@ -21,7 +21,7 @@ The main app loads root environment configuration. Its existing `ENVIO_GRAPHQL_U
 
 Live recaps use the Yearn HTTP API. Frozen bundle replay deliberately imports Yearn's existing server-side accounting source to keep snapshot math aligned without reimplementing it or calling live providers. The two apps share the root TypeScript baseline. If Yearn adds or changes a path alias, update the matching mapping in Wrapped so its Next build and Vitest run resolve the same imports.
 
-Injected wallets work without WalletConnect configuration. For WalletConnect, provide an app-specific project ID and allowed domain. ENS uses the configured Ethereum RPC through Viem. It tries the universal resolver first, then the resolver registered for the exact name when a legacy Ethereum address record is missed. Registry ownership is never substituted for an address record; RPC failures remain distinct from missing records. Connecting only supplies an address; no signature or transaction is requested.
+Injected wallets work without WalletConnect configuration. For WalletConnect, provide an app-specific project ID and allowed domain. ENS uses the configured Ethereum RPC through Viem. Names resolve only through the universal resolver, never directly from the ENSv1 registry, which can hold stale records. RPC failures remain distinct from missing records. Connecting only supplies an address; no signature or transaction is requested.
 
 ## Analytics
 
